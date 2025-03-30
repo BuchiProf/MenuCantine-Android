@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name" translatable="false">Cantine du Marchal</string>
+    <string name="loading_failed">Failed to load</string>
+    <string name="retry">Retry</string>
+    <string name="loading">Loading</string>
+    <string name="amphibian_title" translatable="false">%s (%s)</string>
+    <string name="entrees">Starters</string>
+    <string name="plats">Dishes</string>
+    <string name="desserts">Desserts</string>
+</resources>

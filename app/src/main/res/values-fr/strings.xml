@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="loading_failed">Echec chargement</string>
+    <string name="retry">Essaie encore</string>
+    <string name="loading">Chargement</string>
+    <string name="entrees">Entrées</string>
+    <string name="plats">Plats</string>
+    <string name="desserts">Desserts</string>
+</resources>
