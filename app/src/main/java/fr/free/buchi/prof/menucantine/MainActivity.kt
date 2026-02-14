@@ -3,16 +3,18 @@ package fr.free.buchi.prof.menucantine
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import fr.free.buchi.prof.menucantine.ui.MenuCantineApp
+import fr.free.buchi.prof.menucantine.ui.MenusApp
 import fr.free.buchi.prof.menucantine.ui.theme.MyAppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
             MyAppTheme {
                 // A surface container using the 'background' color from the theme
@@ -20,7 +22,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MenuCantineApp()
+                    MenusApp()
                 }
             }
         }

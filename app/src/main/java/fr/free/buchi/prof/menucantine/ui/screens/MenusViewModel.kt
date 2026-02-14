@@ -9,7 +9,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import fr.free.buchi.prof.menucantine.data.MenusRepository
-import fr.free.buchi.prof.menucantine.AmphibiansApplication
+import fr.free.buchi.prof.menucantine.MenusApplication
 import fr.free.buchi.prof.menucantine.model.DailyMenu
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
@@ -27,7 +27,7 @@ sealed interface DailyMenusUiState {
 /**
  * ViewModel containing the app data and method to retrieve the data
  */
-class MenuCantineViewModel(private val amphibiansRepository: MenusRepository) : ViewModel() {
+class MenusViewModel(private val menusRepository: MenusRepository) : ViewModel() {
 
     var dailyMenusUiState: DailyMenusUiState by mutableStateOf(DailyMenusUiState.Loading)
         private set
@@ -40,7 +40,7 @@ class MenuCantineViewModel(private val amphibiansRepository: MenusRepository) : 
         viewModelScope.launch {
             dailyMenusUiState = DailyMenusUiState.Loading
             dailyMenusUiState = try {
-                DailyMenusUiState.Success(amphibiansRepository.getMenus())
+                DailyMenusUiState.Success(menusRepository.getMenus())
             } catch (e: IOException) {
                 DailyMenusUiState.Error
             } catch (e: HttpException) {
@@ -50,15 +50,15 @@ class MenuCantineViewModel(private val amphibiansRepository: MenusRepository) : 
     }
 
     /**
-     * Factory for [MenuCantineViewModel] that takes [MenusRepository] as a dependency
+     * Factory for [MenusViewModel] that takes [MenusRepository] as a dependency
      */
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
-                        as AmphibiansApplication)
-                val amphibiansRepository = application.container.amphibiansRepository
-                MenuCantineViewModel(amphibiansRepository = amphibiansRepository)
+                        as MenusApplication)
+                val menusRepository = application.container.menusRepository
+                MenusViewModel(menusRepository = menusRepository)
             }
         }
     }

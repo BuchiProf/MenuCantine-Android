@@ -37,7 +37,7 @@ fun HomeScreen(
     dailyMenusUiState: DailyMenusUiState,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(8.dp)
+    contentPadding: PaddingValues = PaddingValues(8.dp) // Reçu ici
 ) {
     when (dailyMenusUiState) {
         is DailyMenusUiState.Loading -> LoadingScreen(modifier.size(200.dp))
@@ -45,14 +45,10 @@ fun HomeScreen(
             MenuPagerScreen(
                 dailyMenus = dailyMenusUiState.dailyMenus,
                 modifier = modifier
-                    .padding(
-                        start = dimensionResource(R.dimen.padding_medium),
-                        top = dimensionResource(R.dimen.padding_large),
-                        end = dimensionResource(R.dimen.padding_medium),
-                        bottom = dimensionResource(R.dimen.padding_large)
-                    ),
+                    .padding(contentPadding),
                 contentPadding = contentPadding
             )
+
         else -> ErrorScreen(retryAction, modifier)
     }
 }
@@ -87,11 +83,14 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun DayMenuCard(dailyMenu: DailyMenu, modifier: Modifier = Modifier) {
+fun DayMenuCard(
+    dailyMenu: DailyMenu,
+    modifier: Modifier = Modifier
+) {
         val scrollState = rememberScrollState()
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.verticalScroll(scrollState)
+            modifier = modifier.verticalScroll(scrollState)
         ) {
             val titleStarters = stringResource(R.string.entrees)
             val titleDishes = stringResource(R.string.plats)
@@ -151,14 +150,15 @@ private fun MenuPagerScreen(
     val pagerState = rememberPagerState(pageCount = {dailyMenus.size})
     HorizontalPager(
         modifier = modifier,
-        state = pagerState
+        state = pagerState,
+        contentPadding = contentPadding
     ) {
         page ->
             val dailyMenu = dailyMenus[page]
 
-            DayMenuCard(dailyMenu = dailyMenu, modifier = Modifier
-                .fillMaxSize()
-                )
+            DayMenuCard(dailyMenu = dailyMenu,
+                modifier = Modifier.fillMaxSize()
+            )
         }
     }
 

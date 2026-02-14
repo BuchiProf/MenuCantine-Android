@@ -1,22 +1,22 @@
-Amphibians app
-==================================
+# 🍴 Menu Cantine - Android
 
-Code for Android Basics with Compose Practice Set.
+Application Android moderne permettant de consulter les menus de la cantine.
+Développée avec **Jetpack Compose** et **Material3**.
 
-Pre-requisites
---------------
+## ✨ Fonctionnalités
+- Affichage des menus du jour et de la semaine.
+- Interface fluide et adaptative (Edge-to-Edge Android 15+).
+- Chargement d'images avec Coil.
+- Consommation d'API REST via Retrofit.
 
-You need to know:
-- How to create Composable functions.
-- How to use architecture components including ViewModel.
-- How to use [Retrofit](https://square.github.io/retrofit/) to retrieve data from the internet.
-- How to use [Coil](https://coil-kt.github.io/coil/) to load images.
+## 🚀 Technologies utilisées
+- **Kotlin** & **Jetpack Compose**
+- **Retrofit & Kotlinx Serialization** (Réseau et JSON)
+- **Architecture MVVM** (ViewModel, Repository)
+- **Material 3** (Design System)
 
-Getting Started
----------------
-
-1. [Install Android Studio](https://developer.android.com/studio/install.html), if you don't already
-   have it.
-2. Download the app.
-3. Import the app into Android Studio.
-4. Build and run the app.
+## 🛠️ Installation
+1. Cloner le dépôt.
+2. Ouvrir avec Android Studio (Version 2025+ recommandée).
+3. Faire un `Gradle Sync`.
+4. Lancer sur un émulateur ou un appareil physique.

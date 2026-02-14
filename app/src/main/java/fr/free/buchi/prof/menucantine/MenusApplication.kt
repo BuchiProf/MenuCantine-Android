@@ -4,7 +4,7 @@ import android.app.Application
 import fr.free.buchi.prof.menucantine.data.AppContainer
 import fr.free.buchi.prof.menucantine.data.DefaultAppContainer
 
-class AmphibiansApplication : Application() {
+class MenusApplication : Application() {
     /** AppContainer instance used by the rest of classes to obtain dependencies */
     lateinit var container: AppContainer
     override fun onCreate() {

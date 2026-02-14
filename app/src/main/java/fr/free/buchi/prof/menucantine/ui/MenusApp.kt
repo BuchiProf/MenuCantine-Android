@@ -23,11 +23,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import fr.free.buchi.prof.menucantine.R
 import fr.free.buchi.prof.menucantine.ui.screens.HomeScreen
-import fr.free.buchi.prof.menucantine.ui.screens.MenuCantineViewModel
+import fr.free.buchi.prof.menucantine.ui.screens.MenusViewModel
 
 
 @Composable
-fun MenuCantineApp() {
+fun MenusApp() {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
@@ -38,11 +38,11 @@ fun MenuCantineApp() {
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            val menuCantineViewModel: MenuCantineViewModel =
-                viewModel(factory = MenuCantineViewModel.Companion.Factory)
+            val menusViewModel: MenusViewModel =
+                viewModel(factory = MenusViewModel.Factory)
             HomeScreen(
-                dailyMenusUiState = menuCantineViewModel.dailyMenusUiState,
-                retryAction = menuCantineViewModel::getMenus,
+                dailyMenusUiState = menusViewModel.dailyMenusUiState,
+                retryAction = menusViewModel::getMenus,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = it
             )
@@ -55,31 +55,27 @@ fun MenuCantineApp() {
 fun MenuTopAppBar(modifier: Modifier = Modifier) {
     CenterAlignedTopAppBar(
         title = {
-            Row(verticalAlignment = Alignment.CenterVertically){
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Image(
                     modifier = Modifier
                         .size(dimensionResource(R.dimen.image_size))
                         .padding(dimensionResource(R.dimen.padding_small))
                         .clip(MaterialTheme.shapes.small),
                     painter = painterResource(R.drawable.logo),
-
-                    // Content Description is not needed here - image is decorative, and setting a
-                    // null content description allows accessibility services to skip this element
-                    // during navigation.
-
                     contentDescription = null
                 )
-            Text(
-                stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium
-            )
-        }
-}
+                Text(
+                    stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineMedium
+                )
+            }
+        },
+        modifier = modifier
     )
 }
 
 @Preview
 @Composable
-fun TopAppPreview(){
-    MenuCantineApp()
+fun TopAppPreview() {
+    MenusApp()
 }

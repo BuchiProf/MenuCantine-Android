@@ -35,3 +35,15 @@ proguard-project.txt
 *.iml
 .idea
 .env
+
+# Signature de l'application (TRES IMPORTANT)
+*.jks
+*.keystore
+*.p12
+
+# Secrets et clés API (si tu en utilises plus tard)
+secrets.properties
+
+# Dossiers temporaires d'Android Studio
+.cxx/
+captures/

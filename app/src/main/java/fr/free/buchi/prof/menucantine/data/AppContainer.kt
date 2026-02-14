@@ -10,7 +10,7 @@ import retrofit2.Retrofit
  * Dependency Injection container at the application level.
  */
 interface AppContainer {
-    val amphibiansRepository: MenusRepository
+    val menusRepository: MenusRepository
 }
 
 /**
@@ -19,8 +19,9 @@ interface AppContainer {
  * Variables are initialized lazily and the same instance is shared across the whole app.
  */
 class DefaultAppContainer : AppContainer {
-    private val BASE_URL = "https://jseinfeld.eu.pythonanywhere.com/"
-
+    companion object {
+        private const val BASE_URL = "https://jseinfeld.eu.pythonanywhere.com/"
+    }
     /**
      * Use the Retrofit builder to build a retrofit object using a kotlinx.serialization converter
      */
@@ -37,9 +38,9 @@ class DefaultAppContainer : AppContainer {
     }
 
     /**
-     * DI implementation for Amphibians repository
+     * DI implementation for Menus repository
      */
-    override val amphibiansRepository: MenusRepository by lazy {
+    override val menusRepository: MenusRepository by lazy {
         DefaultMenusRepository(retrofitService)
     }
 }
