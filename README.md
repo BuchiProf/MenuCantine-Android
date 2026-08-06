@@ -5,7 +5,7 @@ Développée avec **Jetpack Compose** et **Material3**.
 
 ## ✨ Fonctionnalités
 - Affichage des menus du jour et de la semaine.
-- Interface fluide et adaptative (Edge-to-Edge Android 15+).
+- Interface fluide et adaptative (Edge-to-Edge Android 17).
 - Chargement d'images avec Coil.
 - Consommation d'API REST via Retrofit.
 
@@ -17,6 +17,6 @@ Développée avec **Jetpack Compose** et **Material3**.
 
 ## 🛠️ Installation
 1. Cloner le dépôt.
-2. Ouvrir avec Android Studio (Version 2025+ recommandée).
+2. Ouvrir avec Android Studio (Version 2026+ recommandée).
 3. Faire un `Gradle Sync`.
 4. Lancer sur un émulateur ou un appareil physique.

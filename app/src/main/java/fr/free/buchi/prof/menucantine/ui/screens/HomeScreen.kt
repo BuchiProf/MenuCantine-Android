@@ -44,8 +44,7 @@ fun HomeScreen(
         is DailyMenusUiState.Success ->
             MenuPagerScreen(
                 dailyMenus = dailyMenusUiState.dailyMenus,
-                modifier = modifier
-                    .padding(contentPadding),
+                modifier = modifier,
                 contentPadding = contentPadding
             )
 
