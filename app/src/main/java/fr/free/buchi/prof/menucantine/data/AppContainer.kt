@@ -20,7 +20,7 @@ interface AppContainer {
  */
 class DefaultAppContainer : AppContainer {
     companion object {
-        private const val BASE_URL = "https://jseinfeld.eu.pythonanywhere.com/"
+        private const val BASE_URL = "https://louismarchal.eu.pythonanywhere.com/"
     }
     /**
      * Use the Retrofit builder to build a retrofit object using a kotlinx.serialization converter

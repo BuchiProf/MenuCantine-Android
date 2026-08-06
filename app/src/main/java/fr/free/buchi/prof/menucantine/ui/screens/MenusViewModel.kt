@@ -41,9 +41,9 @@ class MenusViewModel(private val menusRepository: MenusRepository) : ViewModel()
             dailyMenusUiState = DailyMenusUiState.Loading
             dailyMenusUiState = try {
                 DailyMenusUiState.Success(menusRepository.getMenus())
-            } catch (e: IOException) {
+            } catch (_: IOException) {
                 DailyMenusUiState.Error
-            } catch (e: HttpException) {
+            } catch (_: HttpException) {
                 DailyMenusUiState.Error
             }
         }

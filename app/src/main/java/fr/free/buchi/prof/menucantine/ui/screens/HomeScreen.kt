@@ -37,7 +37,7 @@ fun HomeScreen(
     dailyMenusUiState: DailyMenusUiState,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(8.dp) // Reçu ici
+    contentPadding: PaddingValues = PaddingValues(8.dp), // Reçu ici
 ) {
     when (dailyMenusUiState) {
         is DailyMenusUiState.Loading -> LoadingScreen(modifier.size(200.dp))
@@ -119,9 +119,11 @@ fun DayMenuCard(
 
 
 @Composable
-fun SimpleMenuCard(positionPlat: String,
-                   descriptionPlat: String,
-                   modifier: Modifier = Modifier){
+fun SimpleMenuCard(
+    positionPlat: String,
+    descriptionPlat: String,
+    modifier: Modifier = Modifier
+) {
     Card(modifier = modifier
         .fillMaxWidth()
         .padding(dimensionResource(R.dimen.padding_small)),
@@ -147,7 +149,7 @@ private fun MenuPagerScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
-    val pagerState = rememberPagerState(pageCount = {dailyMenus.size})
+    val pagerState = rememberPagerState { dailyMenus.size }
     HorizontalPager(
         modifier = modifier,
         state = pagerState,
